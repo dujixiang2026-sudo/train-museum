@@ -1,0 +1,241 @@
+// 列车博物馆 · 车型数据（二）电力机车 / 动车组
+window.TRAINS = window.TRAINS || [];
+window.TRAINS.push(
+
+// ================= 电力机车 =================
+{ id:'ss1', cat:'electric', name:'韶山1型', code:'SS1', year:'1968', maker:'株洲电力机车厂',
+  speed:'90 km/h', power:'3780 kW', models:'轴式 Co-Co；中国第一种国产干线电力机车',
+  livery:'深绿色车身，车头为方盒形，配一条黄色腰线，车顶有受电弓，侧面有“韶山1”字样',
+  photo:'SS1 electric locomotive China',
+  desc:'中国第一种批量生产的干线电力机车。1961 年株洲电力机车厂试制出第一台 6Y1 型，1968 年定型为韶山 1 型，采用引燃管整流后改为硅整流，累计生产 800 余台，长期在宝成、陇海等电气化铁路担当货运。' },
+
+{ id:'ss2', cat:'electric', name:'韶山2型', code:'SS2', year:'1969', maker:'株洲电力机车厂',
+  speed:'100 km/h', power:'4800 kW', models:'轴式 Co-Co；仅试制 1 台，试验性电力机车',
+  livery:'深绿色车身，车头为较尖的流线型，车顶有受电弓，侧面有“韶山2”字样，试验机车风格',
+  photo:'SS2 electric locomotive China',
+  desc:'1969 年株洲电力机车厂设计试制的试验性电力机车，仅制造 1 台，采用了高压侧调压等新技术，为后续韶山 3 型等机车的研制积累了经验。' },
+
+{ id:'ss3', cat:'electric', name:'韶山3型', code:'SS3', year:'1978', maker:'株洲电力机车厂',
+  speed:'100 km/h', power:'4320 kW', models:'轴式 Co-Co；含韶山 3 型与韶山 3B 型（固定重联）',
+  livery:'深绿色车身，车头为方盒形，配黄色腰线，车顶有受电弓，侧面有“韶山3”字样',
+  photo:'SS3 electric locomotive China',
+  desc:'1978 年株洲电力机车厂在韶山 1、2 型基础上研制的干线货运电力机车，采用晶闸管相控整流，累计生产超过 1000 台，是 1980～90 年代中国电气化铁路的主力货运机车。' },
+
+{ id:'ss4', cat:'electric', name:'韶山4型', code:'SS4', year:'1985', maker:'株洲电力机车厂',
+  speed:'100 km/h', power:'6400 kW', models:'双节 8 轴，轴式 2 ×（Bo-Bo）；含韶山 4 型、4B、4C 等改进型',
+  livery:'橘红色双节重联电力机车，车头为方盒形，配米白色腰线，车顶有受电弓，大秦线重载机车风格',
+  photo:'SS4 electric locomotive China',
+  desc:'中国第一种双节八轴大功率电力机车，1985 年株洲电力机车厂制成，持续功率 6400 kW，广泛用于大秦、朔黄等重载煤运线路，以及山区铁路的货运牵引，产量超过 1500 台。' },
+
+{ id:'ss5', cat:'electric', name:'韶山5型', code:'SS5', year:'1990', maker:'株洲电力机车厂',
+  speed:'140 km/h', power:'3200 kW', models:'轴式 Bo-Bo；四轴客运电力机车；仅生产 2 台',
+  livery:'浅灰色车身，车头为倾斜的准高速流线型，配蓝色腰线，车顶有受电弓，侧面有“韶山5”字样',
+  photo:'SS5 electric locomotive China',
+  desc:'1990 年株洲电力机车厂试制的四轴客运电力机车，最高速度 140 km/h，采用再生制动等新技术，仅生产 2 台，为中国高速客运电力机车的早期探索。' },
+
+{ id:'ss6', cat:'electric', name:'韶山6型', code:'SS6', year:'1991', maker:'株洲电力机车厂',
+  speed:'100 km/h', power:'4800 kW', models:'轴式 Co-Co；韶山 6 型与改进的韶山 6B 型',
+  livery:'深绿色车身，车头为方盒形，配黄色腰线，车顶有受电弓，侧面有“韶山6”字样',
+  photo:'SS6 electric locomotive China',
+  desc:'1991 年株洲电力机车厂为陇海、京广等线路制造的干线货运电力机车，采用两段晶闸管桥相控整流，共生产 53 台；改进型韶山 6B 型产量较大。' },
+
+{ id:'ss7', cat:'electric', name:'韶山7型', code:'SS7', year:'1992', maker:'大同机车厂',
+  speed:'100 km/h', power:'4800 kW', models:'轴式 Bo-Bo-Bo；含韶山 7 型、7B、7C、7E 等多种亚型',
+  livery:'橘红色车身，车头为方盒形，配米白色腰线，车顶有两台受电弓，车体较长，侧面有“韶山7”字样',
+  photo:'SS7 electric locomotive China',
+  desc:'大同机车厂 1992 年研制的六轴电力机车，采用 Bo-Bo-Bo 轴式以适应山区小半径曲线，主要配属西南、西北地区，其亚型韶山 7E 为 170 km/h 客运机车。' },
+
+{ id:'ss7e', cat:'electric', name:'韶山7E型', code:'SS7E', year:'1999', maker:'大同机车厂',
+  speed:'170 km/h', power:'4800 kW', models:'轴式 Co-Co；准高速客运电力机车',
+  livery:'橘红色车身，车头为倾斜的准高速流线型，配米白色腰线，车顶有受电弓，侧面有“韶山7E”字样',
+  photo:'SS7E electric locomotive China',
+  desc:'大同机车厂 1999 年为铁路提速研制的客运电力机车，最高速度 170 km/h，配属西安、武汉等铁路局，长期担当陇海、京广等干线的特快牵引。' },
+
+{ id:'ss8', cat:'electric', name:'韶山8型', code:'SS8', year:'1994', maker:'株洲电力机车厂',
+  speed:'170 km/h', power:'3600 kW', models:'轴式 Bo-Bo；四轴准高速客运电力机车；1998 年试验速度达 240 km/h',
+  livery:'浅灰色车身，车头为倾斜的准高速流线型，配蓝色腰线，车顶有受电弓，侧面有“韶山8”字样',
+  photo:'SS8 electric locomotive China',
+  desc:'1994 年株洲电力机车厂研制的四轴准高速客运电力机车，是中国传统机车中速度最快的车型之一，1998 年在京广线创下 240 km/h 的机车速度纪录。' },
+
+{ id:'ss9', cat:'electric', name:'韶山9型', code:'SS9', year:'1998', maker:'株洲电力机车厂',
+  speed:'170 km/h', power:'4800 kW', models:'轴式 Co-Co；含韶山 9 型与改进型韶山 9G 型',
+  livery:'白色车身，配蓝色宽腰线与红色装饰线，车头为倾斜的流线型，车顶有受电弓，侧面有“韶山9”字样',
+  photo:'SS9 electric locomotive China',
+  desc:'株洲电力机车厂 1998 年研制的六轴客运电力机车，是韶山系列的收官之作，最高速度 170 km/h。改进型韶山 9G 型于 2004 年投产，长期担当京广、沪昆等干线的特快牵引。' },
+
+{ id:'hxd1', cat:'electric', name:'和谐1型', code:'HXD1', year:'2006', maker:'南车株洲电力机车有限公司（与西门子合作）',
+  speed:'120 km/h', power:'9600 kW', models:'双节 8 轴，轴式 2 ×（Bo-Bo）；大秦线重载货运电力机车',
+  livery:'深蓝色车身，配浅灰色和红色腰线，车头为方盒形，车顶有受电弓，侧面有“HXD1”字样，重载机车风格',
+  photo:'HXD1 electric locomotive China',
+  desc:'中国第一代和谐型大功率电力机车，2006 年株洲电力机车公司与西门子合作研制，双节八轴，功率 9600 kW，主要用于大秦线 2 万吨重载组合列车的牵引。' },
+
+{ id:'hxd1b', cat:'electric', name:'和谐1B型', code:'HXD1B', year:'2009', maker:'南车株洲电力机车有限公司',
+  speed:'120 km/h', power:'9600 kW', models:'轴式 Co-Co；六轴大功率货运电力机车',
+  livery:'深蓝色车身，配浅灰色和红色腰线，车头为方盒形，车顶有受电弓，侧面有“HXD1B”字样',
+  photo:'HXD1B electric locomotive China',
+  desc:'2009 年株洲电力机车公司在和谐 1 型基础上研制的六轴大功率货运电力机车，单节功率达 9600 kW，是中国单节功率最大的机车之一。' },
+
+{ id:'hxd1c', cat:'electric', name:'和谐1C型', code:'HXD1C', year:'2009', maker:'南车株洲电力机车有限公司',
+  speed:'120 km/h', power:'7200 kW', models:'轴式 Co-Co；六轴干线货运电力机车',
+  livery:'深蓝色车身，配浅灰色和红色腰线，车头为方盒形，车顶有受电弓，侧面有“HXD1C”字样',
+  photo:'HXD1C electric locomotive China',
+  desc:'2009 年起批量生产的六轴干线货运电力机车，功率 7200 kW，是和谐系列中产量较大的车型之一，广泛配属全国各铁路局。' },
+
+{ id:'hxd1d', cat:'electric', name:'和谐1D型', code:'HXD1D', year:'2013', maker:'南车株洲电力机车有限公司',
+  speed:'160 km/h', power:'7200 kW', models:'轴式 Co-Co；六轴客运电力机车',
+  livery:'深蓝色车身，配红色和白色腰线，车头为流线型，车顶有受电弓，侧面有“HXD1D”字样',
+  photo:'HXD1D electric locomotive China',
+  desc:'株洲电力机车公司研制的六轴客运电力机车，最高速度 160 km/h，用于替代韶山 8、韶山 9 等老型客运机车，牵引特快、直达旅客列车。' },
+
+{ id:'hxd2', cat:'electric', name:'和谐2型', code:'HXD2', year:'2006', maker:'大同电力机车有限责任公司（与阿尔斯通合作）',
+  speed:'120 km/h', power:'10000 kW', models:'双节 8 轴，轴式 2 ×（Bo-Bo）；大秦线重载货运电力机车',
+  livery:'深蓝色与白色相间的车身，车头为方盒形，车顶有受电弓，双节重联，侧面有“HXD2”字样，重载机车风格',
+  photo:'HXD2 electric locomotive China',
+  desc:'2006 年大同电力机车公司与法国阿尔斯通合作研制的双节八轴重载电力机车，功率 10000 kW，主要用于大秦、朔黄等煤运通道。' },
+
+{ id:'hxd2b', cat:'electric', name:'和谐2B型', code:'HXD2B', year:'2010', maker:'大同电力机车有限责任公司',
+  speed:'120 km/h', power:'9600 kW', models:'轴式 Co-Co；六轴大功率货运电力机车',
+  livery:'深蓝色与白色相间的车身，配红色腰线，车头为方盒形，车顶有受电弓，侧面有“HXD2B”字样',
+  photo:'HXD2B electric locomotive China',
+  desc:'大同电力机车公司在和谐 2 型基础上研制的六轴大功率货运电力机车，功率 9600 kW，用于干线重载货运。' },
+
+{ id:'hxd2c', cat:'electric', name:'和谐2C型', code:'HXD2C', year:'2010', maker:'大同电力机车有限责任公司',
+  speed:'120 km/h', power:'7200 kW', models:'轴式 Co-Co；六轴干线货运电力机车',
+  livery:'深蓝色与白色相间的车身，配红色腰线，车头为方盒形，车顶有受电弓，侧面有“HXD2C”字样',
+  photo:'HXD2C electric locomotive China',
+  desc:'大同电力机车公司生产的六轴干线货运电力机车，功率 7200 kW，与和谐 1C、3C 等共同构成中国普速铁路的主力电力机车。' },
+
+{ id:'hxd3', cat:'electric', name:'和谐3型', code:'HXD3', year:'2007', maker:'中国北车集团大连机车车辆有限公司（与东芝合作）',
+  speed:'120 km/h', power:'9600 kW', models:'双节 8 轴，轴式 2 ×（Bo-Bo）；大功率货运电力机车',
+  livery:'深蓝色车身，配白色和红色腰线，车头为方盒形，车顶有受电弓，侧面有“HXD3”字样',
+  photo:'HXD3 electric locomotive China',
+  desc:'2007 年大连机车车辆公司与日本东芝合作研制的双节八轴电力机车，功率 9600 kW，采用 IGBT 变流技术，主要用于干线货运。' },
+
+{ id:'hxd3b', cat:'electric', name:'和谐3B型', code:'HXD3B', year:'2009', maker:'中国北车集团大连机车车辆有限公司',
+  speed:'120 km/h', power:'9600 kW', models:'轴式 Co-Co；六轴大功率货运电力机车',
+  livery:'深蓝色车身，配白色和红色腰线，车头为方盒形，车顶有受电弓，侧面有“HXD3B”字样',
+  photo:'HXD3B electric locomotive China',
+  desc:'大连机车车辆公司研制的六轴大功率货运电力机车，单节功率 9600 kW，主要用于大秦线等重载煤运通道。' },
+
+{ id:'hxd3c', cat:'electric', name:'和谐3C型', code:'HXD3C', year:'2010', maker:'中国北车集团大连机车车辆有限公司',
+  speed:'120 km/h', power:'7200 kW', models:'轴式 Co-Co；六轴客货两用电力机车',
+  livery:'深蓝色车身，配白色和红色腰线，车头为方盒形，车顶有受电弓，侧面有“HXD3C”字样',
+  photo:'HXD3C electric locomotive China',
+  desc:'大连机车车辆公司研制的六轴客货两用电力机车，功率 7200 kW，既能牵引货物列车，也常用于牵引普速旅客列车，是中国产量最大的电力机车型号之一。' },
+
+{ id:'hxd3d', cat:'electric', name:'和谐3D型', code:'HXD3D', year:'2014', maker:'中国北车集团大连机车车辆有限公司',
+  speed:'160 km/h', power:'7200 kW', models:'轴式 Co-Co；六轴客运电力机车',
+  livery:'红色车身，配白色与深灰色腰线，车头为流线型，前窗倾斜，车顶有受电弓，侧面有“HXD3D”字样，客运机车风格',
+  photo:'HXD3D electric locomotive China',
+  desc:'2014 年起投产的六轴客运电力机车，最高速度 160 km/h，用于牵引特快、直达等普速旅客列车，是中国客运电力机车的主力车型。' },
+
+// ================= 动车组 =================
+{ id:'crh1', cat:'emu', name:'和谐号 CRH1 型', code:'CRH1', year:'2007', maker:'南车四方机车车辆股份有限公司（与庞巴迪合作）',
+  speed:'200～250 km/h', power:'—', models:'8 辆编组；含 CRH1A、CRH1B（16 辆）、CRH1E（卧铺）',
+  livery:'白色车身，配浅蓝色宽腰线，车头为圆润的子弹头形，侧面有“和谐号”字样',
+  photo:'CRH1A EMU China',
+  desc:'中国第一代高速动车组之一，基于庞巴迪 Regina 平台由四方股份与庞巴迪合资公司生产，2007 年铁路第六次大提速时投入运用，主要担当城际与干线客运。' },
+
+{ id:'crh2', cat:'emu', name:'和谐号 CRH2 型', code:'CRH2', year:'2007', maker:'南车四方机车车辆股份有限公司（与川崎重工合作）',
+  speed:'200～250 km/h', power:'—', models:'8 辆编组；含 CRH2A、2B（16 辆）、2E（卧铺）、2C（300 km/h）',
+  livery:'白色车身，配蓝色宽腰线，车头为尖削的子弹头形，侧面有“和谐号”字样',
+  photo:'CRH2A EMU China',
+  desc:'基于日本川崎重工 E2-1000 型技术平台由四方股份制造的动车组，2007 年投入运用，是中国运用量最大、衍生型号最多的动车组家族，CRH2C 型最高速度达 330 km/h。' },
+
+{ id:'crh3', cat:'emu', name:'和谐号 CRH3 型', code:'CRH3', year:'2008', maker:'中国北车唐山轨道客车有限责任公司（与西门子合作）',
+  speed:'350 km/h', power:'—', models:'8 辆编组；含 CRH3C、CRH3A、CRH3D',
+  livery:'白色车身，配蓝色和灰色腰线，车头为尖削的子弹头形，侧面有“和谐号”字样',
+  photo:'CRH3C EMU China',
+  desc:'基于德国西门子 Velaro 平台由唐山轨道客车公司制造的高速动车组，2008 年京津城际铁路开通时投入运用，最高运营速度 350 km/h，是中国第一代 350 km/h 动车组之一。' },
+
+{ id:'crh5', cat:'emu', name:'和谐号 CRH5 型', code:'CRH5', year:'2007', maker:'中国北车长春轨道客车股份有限公司（与阿尔斯通合作）',
+  speed:'250 km/h', power:'—', models:'8 辆编组；含 CRH5A、5G、5E',
+  livery:'白色车身，配蓝色宽腰线，车头为略呈楔形的子弹头形，侧面有“和谐号”字样',
+  photo:'CRH5A EMU China',
+  desc:'基于法国阿尔斯通 SM3 型平台由长春轨道客车公司制造的动车组，耐寒性能好，2007 年投入运用，主要配属东北、西北等寒冷地区。' },
+
+{ id:'crh6', cat:'emu', name:'和谐号 CRH6 型', code:'CRH6', year:'2012', maker:'南车四方机车车辆股份有限公司',
+  speed:'160～250 km/h', power:'—', models:'城际动车组；含 CRH6A（200 km/h）、6F（160 km/h）、6F 等',
+  livery:'白色车身，配橙色和灰色腰线，车头为短小的子弹头形，车门数量多，侧面有“和谐号”字样',
+  photo:'CRH6A EMU China',
+  desc:'中国自主研发的城际动车组，2012 年首组下线，采用大载客量与快速上下车设计，广泛用于珠三角、长三角等城际铁路。' },
+
+{ id:'crh380a', cat:'emu', name:'和谐号 CRH380A 型', code:'CRH380A', year:'2010', maker:'南车四方机车车辆股份有限公司',
+  speed:'380 km/h（设计）', power:'—', models:'8 辆编组；含 CRH380A、380AL（16 辆）、380AN',
+  livery:'白色车身，配蓝色宽腰线，车头为极为尖削的长鼻子弹头形，侧面有“和谐号”字样',
+  photo:'CRH380A EMU China',
+  desc:'中国自主创新研制的新一代高速动车组，2010 年下线，设计速度 380 km/h，2010 年在京沪高铁先导段试验中创下 487.3 km/h 的中国铁路速度纪录。' },
+
+{ id:'crh380b', cat:'emu', name:'和谐号 CRH380B 型', code:'CRH380B', year:'2010', maker:'中国北车长春轨道客车股份有限公司',
+  speed:'380 km/h（设计）', power:'—', models:'8 辆编组；含 CRH380B、380BL（16 辆）、380CL',
+  livery:'白色车身，配蓝色和灰色腰线，车头为尖削的子弹头形，侧面有“和谐号”字样',
+  photo:'CRH380B EMU China',
+  desc:'长春轨道客车公司在 CRH3 型基础上研制的新一代高速动车组，2010 年下线，设计速度 380 km/h，与 CRH380A 共同构成中国高铁主力车型。' },
+
+{ id:'crh380c', cat:'emu', name:'和谐号 CRH380C 型', code:'CRH380C', year:'2010', maker:'中国北车长春轨道客车股份有限公司',
+  speed:'380 km/h（设计）', power:'—', models:'8 辆编组；CRH380CL 为 16 辆编组',
+  livery:'白色车身，配蓝色宽腰线，车头为尖削的子弹头形，侧面有“和谐号”字样',
+  photo:'CRH380CL EMU China',
+  desc:'长春轨道客车公司在 CRH380B 基础上研制的改进型高速动车组，采用新型头型与牵引系统，2011 年投入运用。' },
+
+{ id:'crh380d', cat:'emu', name:'和谐号 CRH380D 型', code:'CRH380D', year:'2013', maker:'南车四方机车车辆股份有限公司（与庞巴迪合作）',
+  speed:'380 km/h（设计）', power:'—', models:'8 辆编组；基于庞巴迪 Zefiro 380 平台',
+  livery:'白色车身，配蓝色宽腰线，车头为圆润的流线型，侧面有“和谐号”字样',
+  photo:'CRH380D EMU China',
+  desc:'四方股份与庞巴迪合资公司基于 Zefiro 380 平台制造的高速动车组，2013 年投入运用，配属上海等铁路局。' },
+
+{ id:'cr400af', cat:'emu', name:'复兴号 CR400AF 型', code:'CR400AF', year:'2017', maker:'中车四方机车车辆股份有限公司',
+  speed:'350 km/h', power:'—', models:'8 辆编组；含 CR400AF、AF-A（16 辆）、AF-B（17 辆）、AF-Z 等',
+  livery:'白色车身，配红色细腰线与金色装饰，车头为修长的流线型“龙骨”，侧面有“复兴号”字样',
+  photo:'CR400AF EMU China',
+  desc:'中国自主研发的新一代高速动车组“复兴号”的代表车型，2017 年 6 月在京沪高铁投入运用，设计速度 400 km/h，运营速度 350 km/h，是中国高铁的国家名片。' },
+
+{ id:'cr400bf', cat:'emu', name:'复兴号 CR400BF 型', code:'CR400BF', year:'2017', maker:'中车长春轨道客车股份有限公司、中车唐山机车车辆有限公司',
+  speed:'350 km/h', power:'—', models:'8 辆编组；含 CR400BF、BF-A（16 辆）、BF-B（17 辆）、BF-G 等',
+  livery:'白色车身，配金色和红色腰线，车头为圆润的流线型，侧面有“复兴号”字样',
+  photo:'CR400BF EMU China',
+  desc:'“复兴号”家族的另一核心车型，由长春轨道客车公司与唐山机车车辆公司制造，2017 年投入运用，与 CR400AF 共同担当中国高铁干线的运营。' },
+
+{ id:'cr400af-a', cat:'emu', name:'复兴号 CR400AF-A / BF-A 型', code:'CR400AF-A', year:'2018', maker:'中车四方、中车长客、中车唐山',
+  speed:'350 km/h', power:'—', models:'16 辆编组；含 CR400AF-A、CR400BF-A 等',
+  livery:'白色车身，配红色或金色腰线，16 辆超长编组，车头为流线型，侧面有“复兴号”字样',
+  photo:'CR400AF-A EMU China',
+  desc:'为提升京沪等繁忙干线运输能力而推出的 16 辆编组复兴号动车组，2018 年投入运用，定员比 8 辆编组翻倍。' },
+
+{ id:'cr400af-b', cat:'emu', name:'复兴号 CR400AF-B / BF-B 型', code:'CR400AF-B', year:'2021', maker:'中车四方、中车长客、中车唐山',
+  speed:'350 km/h', power:'—', models:'17 辆编组；含 CR400AF-B、CR400BF-B 等',
+  livery:'白色车身，配红色或金色腰线，17 辆超长编组，车头为流线型，侧面有“复兴号”字样',
+  photo:'CR400AF-B EMU China',
+  desc:'世界上编组最长的高速动车组之一，2021 年在京沪高铁投入运用，17 辆编组，定员超过 1200 人。' },
+
+{ id:'cr300af', cat:'emu', name:'复兴号 CR300AF 型', code:'CR300AF', year:'2019', maker:'中车四方机车车辆股份有限公司',
+  speed:'250 km/h', power:'—', models:'8 辆编组；CR300AF 为四方版本',
+  livery:'浅蓝色车身，配白色与红色腰线，车头为较短的流线型，侧面有“复兴号”字样',
+  photo:'CR300AF EMU China',
+  desc:'面向中速城际与客运专线的复兴号动车组，最高运营速度 250 km/h，2019 年投入运用，主要替代和谐号 CRH 系列。' },
+
+{ id:'cr300bf', cat:'emu', name:'复兴号 CR300BF 型', code:'CR300BF', year:'2019', maker:'中车长春轨道客车股份有限公司',
+  speed:'250 km/h', power:'—', models:'8 辆编组；CR300BF 为长客版本',
+  livery:'浅蓝色车身，配金色与白色腰线，车头为较短的流线型，侧面有“复兴号”字样',
+  photo:'CR300BF EMU China',
+  desc:'复兴号 250 km/h 等级动车组的长客版本，与 CR300AF 同时投入运用，广泛用于中西部地区的高速铁路。' },
+
+{ id:'cr200j', cat:'emu', name:'复兴号 CR200J 型', code:'CR200J', year:'2019', maker:'中车唐山、中车浦镇、中车四方等',
+  speed:'160 km/h', power:'—', models:'动力集中型动车组；9～18 辆编组；俗称“绿巨人”',
+  livery:'墨绿色车身，配黄色腰线，车头为流线型，侧面有“复兴号”字样，普速列车风格',
+  photo:'CR200J EMU China',
+  desc:'中国自主研发的动力集中型动车组，最高速度 160 km/h，因墨绿色涂装被称为“绿巨人”，2019 年投入运用，用于替换传统机辆客车开行普速动车。' },
+
+{ id:'cr450', cat:'emu', name:'复兴号 CR450 型', code:'CR450', year:'2024', maker:'中车四方、中车长客',
+  speed:'400 km/h（运营）/ 450 km/h（试验）', power:'—', models:'含 CR450AF、CR450BF 样车',
+  livery:'银白色车身，配蓝色渐变腰线，车头为极低矮的流线型，侧面有“复兴号”字样，未来感十足',
+  photo:'CR450 EMU China',
+  desc:'中国新一代高速动车组样车，2024 年 12 月下线，设计运营速度 400 km/h、试验速度 450 km/h，采用更轻量化的车体与碳制动等新技术，代表中国高铁的下一代方向。' },
+
+{ id:'cit', cat:'emu', name:'高速综合检测列车', code:'CIT', year:'2007', maker:'中车四方、中车长客等',
+  speed:'350～400 km/h', power:'—', models:'含 CJ1、CJ2、CIT400、CRH380AJ、CR400BF-J 等',
+  livery:'金黄色车身，配灰色车头与蓝色检测条带，车顶装有检测天线与传感器，侧面有“综合检测列车”字样',
+  photo:'CRH380AJ inspection train China',
+  desc:'用于高速铁路联调联试与周期性检测的特种动车组，车顶与车底装有轨道、弓网、通信等检测设备，被称为高铁的“医生”。' }
+
+);

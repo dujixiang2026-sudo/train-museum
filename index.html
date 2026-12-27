@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国列车博物馆 · China Train Museum</title>
+<meta name="description" content="线上列车博物馆：收录中国蒸汽、内燃、电力机车、动车组、磁浮、地铁、客车与货车系列，每款配真实照片与工业风效果图。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Cpath d='M14 46h36v6H14z' fill='%23e8a33d'/%3E%3Crect x='18' y='14' width='28' height='30' rx='4' fill='%23ddd'/%3E%3Ccircle cx='24' cy='40' r='3' fill='%23111'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23111'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0e1012;--bg2:#15181c;--panel:#1b1f24;--line:#2a2f36;--line2:#3a4049;
+  --txt:#e6e3dc;--muted:#9aa0a8;--accent:#e8a33d;--accent2:#c77d1b;
+  --steel:#7d8792;--radius:6px;
+  --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --font-serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:var(--font-sans);line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+
+/* ---------- 工业纹理背景 ---------- */
+body{
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%,rgba(232,163,61,.08),transparent 60%),
+    repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,255,255,.012) 39px 40px),
+    repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.012) 39px 40px);
+  background-attachment:fixed;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(14,16,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .inner{max-width:1280px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--txt);font-weight:700;letter-spacing:.04em}
+.brand .mark{width:34px;height:34px;border:2px solid var(--accent);display:grid;place-items:center;font-family:var(--font-serif);color:var(--accent);font-size:18px;border-radius:3px}
+.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:.18em;font-weight:500}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav a{color:var(--muted);padding:6px 12px;border-radius:3px;font-size:14px}
+.nav a.active,.nav a:hover{color:var(--txt);background:var(--bg2)}
+.search{margin-left:auto;position:relative}
+.search input{width:240px;height:36px;background:var(--bg2);border:1px solid var(--line2);color:var(--txt);border-radius:3px;padding:0 12px 0 34px;font-size:14px;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;left:10px;top:9px;width:18px;height:18px;fill:var(--muted)}
+.search .count{position:absolute;right:10px;top:9px;font-size:11px;color:var(--muted)}
+@media(max-width:860px){.search input{width:150px}.nav a{padding:6px 8px}}
+
+/* ---------- 通用 ---------- */
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.hide{display:none!important}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin:0 0 6px}
+h1,h2,h3{font-family:var(--font-serif);font-weight:600;letter-spacing:.02em;margin:0}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line2);color:var(--txt);padding:8px 14px;border-radius:3px;font-size:14px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:#111;border-color:var(--accent);font-weight:600}
+.btn.primary:hover{background:#f0b04f;color:#111}
+
+/* ---------- 首页 Hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .inner{max-width:1280px;margin:0 auto;padding:56px 20px 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,4.4vw,56px);line-height:1.15;margin:8px 0 14px}
+.hero p{color:var(--muted);font-size:16px;max-width:560px;margin:0 0 22px}
+.hero .stats{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:26px}
+.hero .stats div b{display:block;font-size:28px;color:var(--accent);font-family:var(--font-serif)}
+.hero .stats div span{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.hero .visual{position:relative;border:1px solid var(--line2);background:var(--bg2);padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.hero .visual img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero .visual .plate{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);letter-spacing:.12em;padding:8px 4px 0;text-transform:uppercase}
+.hero .visual .plate b{color:var(--accent);font-weight:600}
+@media(max-width:960px){.hero .inner{grid-template-columns:1fr;padding:36px 20px}}
+
+/* ---------- 展厅筛选 ---------- */
+.halls{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 18px}
+.hall-tab{background:var(--bg2);border:1px solid var(--line2);color:var(--muted);padding:8px 14px;border-radius:3px;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.hall-tab i{font-style:normal;font-size:11px;background:#262b31;color:var(--muted);padding:0 6px;border-radius:2px}
+.hall-tab:hover{color:var(--txt);border-color:var(--steel)}
+.hall-tab.active{background:var(--accent);border-color:var(--accent);color:#111;font-weight:600}
+.hall-tab.active i{background:rgba(0,0,0,.15);color:#111}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:38px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+.section-head h2{font-size:24px}
+.section-head .sub{color:var(--muted);font-size:13px;letter-spacing:.08em}
+.section-head .rail{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--line2) 0 14px,transparent 14px 22px)}
+
+/* ---------- 卡片 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);border-color:var(--accent2);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.card .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b0c0e}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .thumb img{transform:scale(1.035)}
+.card .thumb .tag{position:absolute;left:10px;top:10px;background:rgba(14,16,18,.8);border:1px solid var(--line2);color:var(--muted);font-size:11px;padding:2px 7px;border-radius:2px;letter-spacing:.06em}
+.card .thumb .num{position:absolute;right:10px;top:10px;font-family:var(--font-serif);color:rgba(255,255,255,.5);font-size:12px;letter-spacing:.1em}
+.card .body{padding:12px 14px 14px}
+.card .body h3{font-size:17px;margin:0 0 2px}
+.card .body .code{font-size:12px;color:var(--accent);letter-spacing:.1em}
+.card .body .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
+.empty{padding:60px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:var(--radius)}
+
+/* ---------- 详情 ---------- */
+.detail-top{max-width:1280px;margin:0 auto;padding:26px 20px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.detail{max-width:1280px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px}
+@media(max-width:980px){.detail{grid-template-columns:1fr}}
+.stage{position:relative;border:1px solid var(--line2);background:#0a0b0d;padding:10px}
+.stage img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.stage .switch{position:absolute;left:18px;bottom:18px;display:flex;gap:6px;background:rgba(14,16,18,.85);padding:4px;border-radius:3px;border:1px solid var(--line2)}
+.stage .switch button{background:transparent;border:0;color:var(--muted);padding:6px 12px;font-size:13px;cursor:pointer;border-radius:2px}
+.stage .switch button.active{background:var(--accent);color:#111;font-weight:600}
+.stage .credit{position:absolute;right:18px;bottom:20px;font-size:11px;color:rgba(255,255,255,.55);background:rgba(14,16,18,.7);padding:3px 8px;border-radius:2px;max-width:60%;text-align:right}
+.spec{background:var(--panel);border:1px solid var(--line);padding:22px 24px;border-radius:var(--radius)}
+.spec h2{font-size:28px;line-height:1.2}
+.spec .code-line{color:var(--accent);letter-spacing:.14em;font-size:13px;margin:2px 0 14px}
+.spec dl{display:grid;grid-template-columns:84px 1fr;gap:8px 14px;margin:0 0 16px;font-size:14px}
+.spec dt{color:var(--muted)}
+.spec dd{margin:0}
+.spec p.desc{color:#cfd3d8;font-size:15px;margin:0 0 16px}
+.spec .livery{font-size:13px;color:var(--muted);border-left:2px solid var(--accent);padding:4px 0 4px 12px;margin:0 0 18px}
+.spec .livery b{color:var(--txt);font-weight:600;display:block;margin-bottom:2px}
+.pager{display:flex;gap:10px;flex-wrap:wrap}
+.kv{font-size:12px;color:var(--muted);letter-spacing:.06em}
+
+/* ---------- 时间轴 ---------- */
+.timeline{position:relative;max-width:980px;margin:30px auto 60px;padding:0 20px}
+.timeline::before{content:"";position:absolute;left:120px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(180deg,var(--line2) 0 10px,transparent 10px 16px)}
+.tl-year{position:relative;margin:0 0 10px;padding-left:150px}
+.tl-year .y{position:absolute;left:0;top:0;width:100px;text-align:right;font-family:var(--font-serif);font-size:26px;color:var(--accent)}
+.tl-year .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.tl-item{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:6px;border-radius:4px;cursor:pointer}
+.tl-item:hover{border-color:var(--accent2)}
+.tl-item img{width:74px;height:44px;object-fit:cover;border-radius:2px}
+.tl-item .t{font-size:13px;line-height:1.3}
+.tl-item .t small{display:block;color:var(--muted);font-size:11px}
+@media(max-width:720px){.timeline::before{left:14px}.tl-year{padding-left:36px}.tl-year .y{position:static;display:block;width:auto;text-align:left;margin-bottom:6px}}
+
+/* ---------- 关于 ---------- */
+.about{max-width:860px;margin:40px auto 70px;padding:0 20px}
+.about h2{font-size:26px;margin:34px 0 12px}
+.about p,.about li{color:#cfd3d8;font-size:15px}
+.about .notice{border:1px solid var(--line2);border-left:3px solid var(--accent);background:var(--panel);padding:14px 18px;border-radius:4px;margin:16px 0}
+.credits{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;font-size:12px;margin-top:14px}
+.credits div{background:var(--panel);border:1px solid var(--line);padding:8px 10px;border-radius:3px;color:var(--muted)}
+.credits b{color:var(--txt);font-weight:600;display:block}
+
+/* ---------- 页脚 ---------- */
+footer{border-top:1px solid var(--line);padding:30px 20px 40px;color:var(--muted);font-size:13px;text-align:center}
+footer b{color:var(--txt)}
+
+/* 入场动画 */
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="#/">
+      <span class="mark">车</span>
+      <span>中国列车博物馆<small>CHINA TRAIN MUSEUM</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#/" data-nav="home">展厅</a>
+      <a href="#/timeline" data-nav="timeline">时间轴</a>
+      <a href="#/about" data-nav="about">关于</a>
+    </nav>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      <input id="q" type="search" placeholder="搜索车型 / 代号 / 年份" autocomplete="off">
+      <span class="count" id="qcount"></span>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <b>中国列车博物馆</b> · 工业风线上展馆 · 数据与图片仅供科普与欣赏<br>
+  © 2026 Train Museum · 托管于 GitHub Pages
+</footer>
+
+<script src="data/steam-diesel.js"></script>
+<script src="data/electric-emu.js"></script>
+<script src="data/others.js"></script>
+<script src="data/credits.js"></script>
+<script>
+(function(){
+  const TRAINS = window.TRAINS.slice();
+  const CREDITS = window.CREDITS || {};
+  const CATS = [
+    ['steam','蒸汽机车厅','STEAM'],
+    ['diesel','内燃机车厅','DIESEL'],
+    ['electric','电力机车厅','ELECTRIC'],
+    ['emu','动车组厅','EMU'],
+    ['maglev','磁浮列车厅','MAGLEV'],
+    ['metro','城市轨道厅','METRO'],
+    ['coach','铁路客车厅','COACH'],
+    ['freight','铁路货车厅','FREIGHT'],
+  ];
+  const catName = Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+  const byId = Object.fromEntries(TRAINS.map(t=>[t.id,t]));
+  const app = document.getElementById('app');
+  const q = document.getElementById('q');
+  const qcount = document.getElementById('qcount');
+  let state = { view:'home', cat:'all', id:null, img:'model', q:'' };
+
+  const esc = s => String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const modelImg = t => `assets/models/${t.id}.jpg`;
+  const photoImg = t => `assets/photos/${t.id}.jpg`;
+  const numOf = t => String(TRAINS.indexOf(t)+1).padStart(3,'0');
+  const yearNum = y => parseInt(String(y).replace(/[^0-9]/g,'').slice(0,4))||9999;
+
+  function filtered(){
+    const kw = state.q.trim().toLowerCase();
+    return TRAINS.filter(t=>{
+      if(state.cat!=='all' && t.cat!==state.cat) return false;
+      if(!kw) return true;
+      return [t.name,t.code,t.year,t.maker,t.models,t.desc].join(' ').toLowerCase().includes(kw);
+    });
+  }
+
+  /* ---------- 视图：首页展厅 ---------- */
+  function renderHome(){
+    const list = filtered();
+    const total = TRAINS.length, years = TRAINS.map(t=>yearNum(t.year));
+    const hero = byId['cr400af'];
+    let html = `
+    <section class="hero fade">
+      <div class="inner">
+        <div>
+          <p class="eyebrow">Online Museum · 1881 — Present</p>
+          <h1>从蒸汽到磁浮，<br>一部可以走进去看的中国列车史</h1>
+          <p>按展厅浏览中国铁路各系列机车、动车组、城市轨道车辆、客车与货车。每件展品配有一张实车照片与一张工业博物馆风格的展示效果图。</p>
+          <div class="stats">
+            <div><b>${total}</b><span>展品系列</span></div>
+            <div><b>${CATS.length}</b><span>主题展厅</span></div>
+            <div><b>${Math.min(...years)}–${new Date().getFullYear()}</b><span>跨越年份</span></div>
+          </div>
+          <a class="btn primary" href="#/timeline">按年代参观 →</a>
+          <a class="btn" href="#/about">展馆说明</a>
+        </div>
+        <div class="visual">
+          <img src="${modelImg(hero)}" alt="${esc(hero.name)} 效果图">
+          <div class="plate"><span>EXHIBIT No.${numOf(hero)}</span><b>${esc(hero.code)}</b><span>${esc(hero.name)}</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="halls">
+        <button class="hall-tab ${state.cat==='all'?'active':''}" data-cat="all">全部展厅 <i>${total}</i></button>
+        ${CATS.map(c=>`<button class="hall-tab ${state.cat===c[0]?'active':''}" data-cat="${c[0]}">${c[1]} <i>${TRAINS.filter(t=>t.cat===c[0]).length}</i></button>`).join('')}
+      </div>`;
+    if(state.q.trim()){
+      html += `<p class="muted" style="margin:0 0 14px">关键词“${esc(state.q)}”匹配到 ${list.length} 件展品</p>`;
+    }
+    const groups = state.cat==='all' && !state.q.trim() ? CATS : [[state.cat,catName[state.cat]||'','']];
+    for(const [key,label,en] of groups){
+      const items = list.filter(t=>state.cat!=='all'||t.cat===key);
+      if(!items.length) continue;
+      if(state.cat==='all'){
+        html += `<div class="section-head"><h2>${label}</h2><span class="sub">${en}</span><span class="rail"></span><span class="muted">${items.length} 件</span></div>`;
+      }
+      html += `<div class="grid">${items.map(card).join('')}</div>`;
+    }
+    if(!list.length) html += `<div class="empty">没有找到匹配的展品，换个关键词试试。</div>`;
+    html += `</div>`;
+    app.innerHTML = html;
+    app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{ state.cat=b.dataset.cat; render(); });
+    app.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>location.hash='#/train/'+el.dataset.id);
+  }
+
+  function card(t){
+    return `<article class="card fade" data-id="${t.id}">
+      <div class="thumb"><img loading="lazy" src="${modelImg(t)}" alt="${esc(t.name)} 效果图">
+        <span class="tag">${catName[t.cat]}</span><span class="num">No.${numOf(t)}</span></div>
+      <div class="body"><h3>${esc(t.name)}</h3><div class="code">${esc(t.code)}</div>
+        <div class="meta"><span>${esc(t.year)} 年</span><span>${esc(t.speed)}</span></div></div>
+    </article>`;
+  }
+
+  /* ---------- 视图：详情 ---------- */
+  function renderDetail(){
+    const t = byId[state.id];
+    if(!t){ location.hash='#/'; return; }
+    const i = TRAINS.indexOf(t), prev = TRAINS[(i-1+TRAINS.length)%TRAINS.length], next = TRAINS[(i+1)%TRAINS.length];
+    const cr = CREDITS[t.id]||{};
+    const src = state.img==='photo' ? photoImg(t) : modelImg(t);
+    const credit = state.img==='photo' ? `实车照片 · ${esc(cr.author||'网络公开资料')}` : `展示效果图 · AI 生成`;
+    app.innerHTML = `
+    <div class="detail-top">
+      <a class="btn" href="#/">← 返回展厅</a>
+      <span class="kv">${catName[t.cat]} · EXHIBIT No.${numOf(t)}</span>
+    </div>
+    <div class="detail fade">
+      <div class="stage">
+        <img src="${src}" alt="${esc(t.name)}">
+        <div class="switch">
+          <button data-img="model" class="${state.img==='model'?'active':''}">效果图</button>
+          <button data-img="photo" class="${state.img==='photo'?'active':''}">实车照片</button>
+        </div>
+        <div class="credit">${credit}</div>
+      </div>
+      <aside class="spec">
+        <h2>${esc(t.name)}</h2>
+        <div class="code-line">${esc(t.code)} · ${esc(t.year)} 年</div>
+        <dl>
+          <dt>制造单位</dt><dd>${esc(t.maker)}</dd>
+          <dt>最高速度</dt><dd>${esc(t.speed)}</dd>
+          <dt>功率</dt><dd>${esc(t.power)}</dd>
+          <dt>车型 / 轴式</dt><dd>${esc(t.models)}</dd>
+        </dl>
+        <p class="desc">${esc(t.desc)}</p>
+        <div class="livery"><b>涂装特征</b>${esc(t.livery)}</div>
+        <div class="pager">
+          <a class="btn" href="#/train/${prev.id}">← ${esc(prev.code)}</a>
+          <a class="btn" href="#/train/${next.id}">${esc(next.code)} →</a>
+          <a class="btn" href="#/?cat=${t.cat}">同展厅展品</a>
+        </div>
+        ${cr.src?`<p class="kv" style="margin-top:14px">照片来源：<a href="${esc(cr.src)}" target="_blank" rel="noopener">${esc(cr.src.replace(/^https?:\/\//,'').slice(0,60))}</a></p>`:''}
+      </aside>
+    </div>`;
+    app.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>{ state.img=b.dataset.img; render(); });
+    scrollTo(0,0);
+  }
+
+  /* ---------- 视图：时间轴 ---------- */
+  function renderTimeline(){
+    const kw = state.q.trim().toLowerCase();
+    const list = kw ? TRAINS.filter(t=>[t.name,t.code,t.year].join(' ').toLowerCase().includes(kw)) : TRAINS;
+    const groups = {};
+    list.forEach(t=>{ (groups[t.year] ||= []).push(t); });
+    const years = Object.keys(groups).sort((a,b)=>yearNum(a)-yearNum(b));
+    app.innerHTML = `<div class="wrap"><div class="section-head" style="margin-top:30px"><h2>年代长廊</h2><span class="sub">TIMELINE</span><span class="rail"></span><span class="muted">${list.length} 件展品按投产年份排列</span></div></div>
+    <div class="timeline fade">${years.map(y=>`
+      <div class="tl-year"><div class="y">${esc(y)}</div>
+        <div class="items">${groups[y].map(t=>`<div class="tl-item" data-id="${t.id}"><img loading="lazy" src="${modelImg(t)}" alt=""><div class="t">${esc(t.name)}<small>${esc(t.code)} · ${catName[t.cat]}</small></div></div>`).join('')}</div>
+      </div>`).join('')}</div>`;
+    app.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>location.hash='#/train/'+el.dataset.id);
+  }
+
+  /* ---------- 视图：关于 ---------- */
+  function renderAbout(){
+    const sources = {};
+    Object.values(CREDITS).forEach(c=>{ const a=c.author||'网络公开资料'; sources[a]=(sources[a]||0)+1; });
+    app.innerHTML = `<div class="about fade">
+      <p class="eyebrow">About</p>
+      <h1 style="font-size:34px;margin:4px 0 14px">关于本馆</h1>
+      <p>中国列车博物馆是一个纯静态的线上展馆，收录中国铁路具有代表性的 ${TRAINS.length} 个车辆系列，分为蒸汽机车、内燃机车、电力机车、动车组、磁浮列车、城市轨道车辆、铁路客车与铁路货车八个展厅。</p>
+      <h2>展品说明</h2>
+      <ul>
+        <li><b>实车照片</b>：来自公开网络资料（铁路摄影爱好者网站、百度百科、中国中车官网、新闻媒体、视频截图等），用于展示车辆的真实外观。</li>
+        <li><b>展示效果图</b>：由 AI 根据车型涂装特征生成的工业博物馆风格示意图，用于展陈氛围，细节（如窗线、管路布置）可能与实车不完全一致。</li>
+        <li><b>技术参数</b>：整理自公开资料，取该系列主力型号的典型数值，不同批次、子型号可能存在差异。</li>
+      </ul>
+      <h2>收录范围</h2>
+      <p>以“系列 / 主型”为展品单位，而非逐台逐个子型号。例如“和谐号 CRH380A 型”包含 CRH380A / AL 等子型，“A 型地铁列车”代表国内各城市 A 型车平台。后续可按需拆分为更细的型号。</p>
+      <div class="notice"><b>版权提示：</b>本站为非营利的科普与欣赏项目。实车照片版权归原作者或版权方所有，若您是权利人并希望删除或更正署名，请通过 GitHub 仓库 Issue 联系我们，将在确认后及时处理。</div>
+      <h2>照片署名汇总</h2>
+      <p class="muted">每件展品的详情页均标注该照片的来源与作者。按作者统计：</p>
+      <div class="credits">${Object.entries(sources).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><b>${esc(k)}</b>${v} 张</div>`).join('')}</div>
+      <h2>技术说明</h2>
+      <p>站点为纯 HTML / CSS / JavaScript，无后端、无第三方依赖，托管在 GitHub Pages，仓库：<a href="https://github.com/dujixiang2026-sudo/train-museum" target="_blank" rel="noopener">dujixiang2026-sudo/train-museum</a>。数据文件位于 <code>data/</code>，图片位于 <code>assets/</code>，可自由 fork 扩充。</p>
+    </div>`;
+  }
+
+  /* ---------- 路由 ---------- */
+  function parseHash(){
+    const h = location.hash.replace(/^#\/?/,'');
+    if(!h){ state.view='home'; return; }
+    const [route, arg] = h.split('/');
+    if(route==='train'){ state.view='detail'; state.id=arg; state.img='model'; }
+    else if(route==='timeline'){ state.view='timeline'; }
+    else if(route==='about'){ state.view='about'; }
+    else { state.view='home'; if(arg && arg.startsWith('cat=')) state.cat=arg.slice(4); }
+  }
+  function render(){
+    document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===state.view));
+    if(state.view==='home') renderHome();
+    else if(state.view==='detail') renderDetail();
+    else if(state.view==='timeline') renderTimeline();
+    else renderAbout();
+  }
+  window.addEventListener('hashchange',()=>{ parseHash(); render(); });
+
+  let timer;
+  q.addEventListener('input',()=>{
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      state.q=q.value;
+      const n=filtered().length;
+      qcount.textContent=q.value?`${n}`:'';
+      if(state.view!=='home'){ state.view='home'; history.replaceState(null,'','#/'); }
+      render();
+    },120);
+  });
+
+  parseHash(); render();
+})();
+</script>
+</body>
+</html>
